@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Happy Valentine’s ❤️</title>
+  <title>For Samuuu ❤️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
@@ -22,9 +22,10 @@
       background: white;
       padding: 30px;
       border-radius: 20px;
-      max-width: 350px;
+      max-width: 380px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
       animation: pop 1s ease;
+      position: relative;
     }
 
     h1 {
@@ -35,22 +36,35 @@
     p {
       font-size: 16px;
       color: #444;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 22px;
+      position: relative;
+      height: 60px;
     }
 
     button {
-      margin-top: 20px;
-      padding: 12px 25px;
+      padding: 12px 22px;
       border: none;
       border-radius: 30px;
-      background: #ff4d6d;
-      color: white;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
+      position: absolute;
       transition: transform 0.2s;
     }
 
-    button:hover {
-      transform: scale(1.1);
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      left: 20px;
+    }
+
+    #no {
+      background: #ddd;
+      color: #333;
+      right: 20px;
     }
 
     .hidden {
@@ -83,41 +97,53 @@
 <body>
 
   <div class="card">
-    <h1>Hey ❤️</h1>
+    <h1>Samuuu ❤️</h1>
+
+    <p><em>Since I was forced to make a website for you… here it goes 😌</em></p>
+
     <p>
-      From the moment you came into my life,  
-      everything just felt better.
+      I don’t need a special day to love you…<br>
+      but I want this one to be ours 💕
     </p>
 
     <p><strong>Will you be my Valentine?</strong></p>
 
-    <button onclick="sayYes()">YES 💖</button>
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">YES 💖</button>
+      <button id="no" onmouseover="moveNo()">NO 🙃</button>
+    </div>
 
     <div id="response" class="hidden">
       <h1>YAY! 🎉</h1>
       <p>
-        I promise to keep choosing you,  
-        today and always 💕
+        Guess I’m yours now —  
+        today, tomorrow, and always 💘
       </p>
     </div>
   </div>
 
   <script>
     function sayYes() {
-      document.querySelector("button").style.display = "none";
+      document.querySelector(".buttons").style.display = "none";
       document.getElementById("response").classList.remove("hidden");
       startHearts();
     }
 
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
     function startHearts() {
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 40; i++) {
         const heart = document.createElement("div");
         heart.className = "heart";
         heart.innerHTML = "❤️";
         heart.style.left = Math.random() * 100 + "vw";
         heart.style.animationDuration = (3 + Math.random() * 3) + "s";
         document.body.appendChild(heart);
-
         setTimeout(() => heart.remove(), 6000);
       }
     }
@@ -125,3 +151,4 @@
 
 </body>
 </html>
+
